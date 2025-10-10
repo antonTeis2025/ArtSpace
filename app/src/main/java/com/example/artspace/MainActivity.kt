@@ -5,25 +5,27 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.gestures.snapping.SnapPosition
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.VerticalAlignmentLine
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.style.LineHeightStyle
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.example.artspace.ui.theme.ArtSpaceTheme
 
@@ -33,94 +35,63 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ArtSpaceTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    ArtSpace(
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                ArtSpaceApp()
                 }
             }
         }
     }
-}
 
-@Composable
-fun FilledButton(texto: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    FilledTonalButton(onClick = {onClick()}, modifier = modifier) {
-        Text(texto)
-    }
-}
 
-@Composable
-fun ImageDrawer(id: Int, modifier: Modifier = Modifier) {
-    Image(
-        painter = painterResource(R.drawable.images),
-        contentDescription = null,
-        modifier.padding(50.dp),
-    )
-}
 
 
 @Composable
-fun ImageInformation(imageID: Int, modifier: Modifier = Modifier) {
-    val title: String;
-    val artist: String;
-    val year: Int ;
-
-    if (imageID == 1) {
-        title = "Imagen1"
-        artist = "Artista1"
-        year = 2001
-    } else if (imageID == 2) {
-        title = "Imagen2"
-        artist = "Artista2"
-        year = 2002
-    } else if (imageID == 3) {
-        title = "Imagen3"
-        artist = "Artista3"
-        year = 2003
-    } else {
-        title = "Not found"
-        artist = "Not found"
-        year = 0
-    }
-
-    Text(title, textAlign = TextAlign.Center, modifier = modifier)
-    Text("$artist ($year)", textAlign = TextAlign.Center, modifier = modifier)
+fun ArtSpaceApp() {
+    var index by rememberSaveable { mutableIntStateOf(0) }
 
 
-}
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Image(
+            painter = painterResource(imagenes[index].imgSource),
+            contentDescription = stringResource(imagenes[index].descripcion),
+            modifier = Modifier
+                .size(300.dp)
+                .padding(16.dp)
+        )
 
-@Composable
-fun ArtSpace(modifier: Modifier = Modifier) {
+        Text(text = stringResource(imagenes[index].titulo))   // título
+        Text(text = stringResource(imagenes[index].descripcion) )  // autor
+        Text(text = stringResource(imagenes[index].anho))   // año
 
-    var nImagen: Int = 1;
+        Spacer(modifier = Modifier.height(24.dp))
 
-    Column {
-
-        ImageDrawer(nImagen)
-
-        Column (modifier = Modifier.padding(40.dp)) {
-            ImageInformation(
-                imageID = nImagen,
-                modifier = Modifier.padding(5.dp))
-        }
-        Row (modifier = Modifier.padding(20.dp)) {
-
-            FilledButton(
-                "Anterior",
-                onClick = {
-                    nImagen--
+        Row {
+            Button(onClick = {
+                index = when (index) {
+                    0 -> 2
+                    1 -> 0
+                    else -> 1
                 }
-                ,
-                modifier = Modifier.padding(15.dp)
-            )
-            FilledButton(
-                "Seguinte",
-                onClick = {
-                    nImagen++
+            }) {
+                Text("Anterior")
+            }
+
+            Spacer(modifier = Modifier.width(16.dp))
+
+            Button(onClick = {
+                index = when (index) {
+                    0 -> 1
+                    1 -> 2
+                    else -> 0
                 }
-                ,modifier = Modifier.padding(15.dp)
-            )
+            }) {
+                Text("Siguiente")
+            }
         }
     }
 }
@@ -129,6 +100,6 @@ fun ArtSpace(modifier: Modifier = Modifier) {
 @Composable
 fun GreetingPreview() {
     ArtSpaceTheme {
-        ArtSpace()
+        ArtSpaceApp()
     }
 }

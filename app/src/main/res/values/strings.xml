@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">Art Space</string>
+    <string name="desc_art_1">Esta es mi primera obra de arte</string>
+    <string name="nom_img_1">Imagen 1</string>
+    <string name="nom_img_2">Imagen 2</string>
+    <string name="nom_img_3">Imagen 3</string>
+    <string name="descr_img_2">Esta es mi segunda obra de arte</string>
+    <string name="descr_img_3">Esta es mi tercera obra de arte</string>
 </resources>
